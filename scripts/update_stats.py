@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh numbers inside assets/terminal.svg via GitHub public REST API.
-No third-party dependencies or personal access token needed in GitHub Actions.
+"""Update public GitHub statistics in the local terminal.svg asset.
+The GitHub workflow supplies GITHUB_TOKEN. No additional packages required.
 """
-import os
 import json
+import os
 import re
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -16,38 +16,40 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 def github(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Ne40-profile-readme"}
     if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
-    req = Request("https://api.github.com" + path, headers=headers)
-    with urlopen(req, timeout=30) as res:
-        return json.load(res)
+        headers["Authorization"] = "Bearer " + TOKEN
+    request = Request("https://api.github.com" + path, headers=headers)
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)
 
 
 def main():
-    info = github("/users/" + USER)
+    user = github("/users/" + USER)
     repos = []
     page = 1
     while True:
-        chunk = github(f"/users/{USER}/repos?per_page=100&page={page}&type=owner")
-        repos.extend(chunk)
-        if len(chunk) < 100:
+        batch = github(f"/users/{USER}/repos?type=owner&per_page=100&page={page}")
+        repos.extend(batch)
+        if len(batch) < 100:
             break
         page += 1
         if page > 20:
-            raise RuntimeError("Unexpected pagination: more than 2,000 repos")
-    stats = {
-        "repos": info["public_repos"],
-        "followers": info["followers"],
-        "following": info["following"],
-        "stars": sum(repo.get("stargazers_count", 0) for repo in repos),
+            raise RuntimeError("Too many pages of repositories")
+
+    values = {
+        "repos": user["public_repos"],
+        "followers": user["followers"],
+        "following": user["following"],
+        "stars": sum(repository.get("stargazers_count", 0) for repository in repos),
     }
-    content = SVG.read_text(encoding="utf-8")
-    for key, value in stats.items():
+    source = SVG.read_text(encoding="utf-8")
+    for key, value in values.items():
         pattern = rf'(<text[^>]*\bid="stat_{key}"[^>]*>)[^<]*(</text>)'
-        content, count = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(2), content)
-        if count != 1:
-            raise RuntimeError(f"Couldn't update stat_{key}: matches={count}")
-    SVG.write_text(content, encoding="utf-8")
-    print("Updated:", stats)
+        source, updated = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(2), source)
+        if updated != 1:
+            raise RuntimeError(f"Bad SVG: stat_{key} match count is {updated}")
+    SVG.write_text(source, encoding="utf-8")
+    print("Public statistics updated:", values)
+
 
 if __name__ == "__main__":
     main()

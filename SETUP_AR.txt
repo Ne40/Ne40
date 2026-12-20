@@ -1,30 +1,34 @@
-خطوات تثبيت بروفايل Ne40 بأسلوب Terminal / Neofetch
+Ne40 Animated Terminal GitHub Profile — دليل التركيب
 
-1) افتح https://github.com/new وأنت مسجّل الدخول إلى حساب Ne40.
-2) اسم المستودع يجب أن يكون Ne40 بالضبط، واختر Public.
-3) أضف الملفات التالية إلى المستودع مع الحفاظ على أسماء المجلدات:
+النسخة تتضمن:
+- بطاقة SVG متحركة قابلة للتكبير دون فقدان جودة.
+- نسخة GIF متحركة احتياطية، إذا لم تعمل حركة SVG لدى أحد الزوار.
+- بريدك وروابط Portfolio وLinkedIn وInstagram وFacebook، إضافة إلى Bio والمهارات والمشاريع.
+- تحديث أرقام Public Repos / Followers / Following / Stars باستخدام GitHub Actions.
+
+التركيب (في مستودع جديد أو موجود):
+1) سجّل الدخول إلى https://github.com/Ne40.
+2) افتح المستودع العام https://github.com/Ne40/Ne40 أو أنشئ مستودعًا عامًا اسمه Ne40 (مطابق لاسم المستخدم).
+3) ارفع الملفات الأربعة الأساسية مع الحفاظ على المسارات:
    README.md
    assets/terminal.svg
    scripts/update_stats.py
    .github/workflows/update-terminal.yml
-4) لحفظ المجلدات كما هي: افتح المستودع في github.dev بالضغط على النقطة (.) بعد إنشائه، ثم اسحب محتويات الملف المضغوط (المجلدات والملفات) إلى مستكشف الملفات، ثم Commit & Push.
-   أو استخدم Git من الكمبيوتر كما في التعليمات أدناه.
-5) افتح https://github.com/Ne40 لعرض النتيجة.
+   (اختياري: assets/terminal-animated.gif لتفعيل النسخة الاحتياطية)
+4) أسهل طريقة لرفع المجلدات دفعة واحدة: اضغط نقطة (.) داخل المستودع لفتح github.dev، واسحب الملفات والمجلدات من ZIP بعد فك ضغطه ثم Commit & Push.
+   تنبيه: ارفع الملفات الموجودة *داخل* ZIP مباشرة إلى جذر مستودع Ne40 وليس المجلد الحاوي لها.
+5) افتح https://github.com/Ne40 لمعرفة النتيجة.
 
-طريقة Git على الكمبيوتر:
-   git clone https://github.com/Ne40/Ne40.git
-   cd Ne40
-   (انسخ الملفات والمجلدات من ZIP داخل المجلد Ne40)
-   git add README.md assets/terminal.svg scripts/update_stats.py .github/workflows/update-terminal.yml
-   git commit -m "Add terminal GitHub profile"
-   git push
+لتحديث الإحصائيات:
+- افتح تبويب Actions في Ne40/Ne40، واختر Update GitHub Terminal Stats ثم Run workflow.
+- يلزم أن تكون GitHub Actions مفعّلة وأن يكون للـWorkflow صلاحية الكتابة.
+- عند وجود خطأ 403 في git push داخل Action: Settings > Actions > General > Workflow permissions > Read and write permissions.
+- بعد تشغيله بنجاح ستُحدّث الأعداد تلقائيًا يوميًا. قبل أول تشغيل ستظهر الشرطات (--) في أماكن الإحصائيات.
+- الإحصائيات تعرض المستودعات العامة والنجوم التي حصلت عليها مستودعاتك العامة، ولا تحصي الإنجازات الخاصة.
 
-الإحصائيات:
-- القيم المبدئية في SVG حسب البيانات العامة وقت التجهيز.
-- ملف GitHub Actions يحدث أعداد المستودعات والمتابعين والمتابَعين ومجموع النجوم يومياً عند تفعيل GitHub Actions ومنح صلاحية الكتابة.
-- لتحديث فوري: افتح تبويب Actions، اختر Update GitHub Terminal Stats، واضغط Run workflow.
-- إذا ظهر خطأ صلاحيات للـWorkflow: Settings > Actions > General > Workflow permissions > Read and write permissions.
-- لا تحتاج إلى تثبيت Python أو تشغيل أوامر محليًا عند استخدام GitHub Actions.
+ملاحظة عن الحركة:
+- SVG يتضمن كتابة تدريجية للعنوان، ظهورًا هادئًا للأقسام، مؤشر كتابة يومض، ومسحًا خفيفًا للصورة النصية.
+- يحترم خيار تقليل الحركة في نظام الزائر (prefers-reduced-motion).
+- إذا لم تظهر حركة SVG في بيئة معينة، افتح README.md واستبدل src="./assets/terminal.svg" بـ src="./assets/terminal-animated.gif".
 
-لتعديل أي نص: افتح assets/terminal.svg في GitHub أو في VS Code ثم عدّل النص المعروض، مع الحفاظ على قيم stat_*.
-الصورة تتضمن ASCII Art مستخرجاً من الصورة التي أرفقتها في المحادثة.
+روابط التواصل في السطر الموجود أسفل الصورة قابلة للنقر؛ النص الموجود داخل الصورة نفسها ليس رابطًا مستقلًا.
