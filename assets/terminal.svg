@@ -171,11 +171,11 @@
 <text class="key" x="517" y="747">Public Repos</text>
 <text class="key" x="750" y="747">Followers</text>
 <text class="key" x="970" y="747">Stars</text>
-<text class="stat" id="stat_repos" x="645" y="747">--</text>
-<text class="stat" id="stat_followers" x="862" y="747">--</text>
-<text class="stat" id="stat_stars" x="1033" y="747">--</text>
+<text class="stat" id="stat_repos" x="645" y="747">16</text>
+<text class="stat" id="stat_followers" x="862" y="747">1</text>
+<text class="stat" id="stat_stars" x="1033" y="747">0</text>
 <text class="key" x="517" y="782">Following</text>
-<text class="stat" id="stat_following" x="645" y="782">--</text>
+<text class="stat" id="stat_following" x="645" y="782">0</text>
 <text x="755" y="782" class="muted">build · learn · repeat</text>
 </g>
 </g></svg>
